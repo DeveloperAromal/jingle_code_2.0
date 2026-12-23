@@ -13,6 +13,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	authModule "github.com/DeveloperAromal/jingle_code_2.0/internal/features/auth"
+	quizModule "github.com/DeveloperAromal/jingle_code_2.0/internal/features/quiz"
 	routers "github.com/DeveloperAromal/jingle_code_2.0/internal/interfaces"
 )
 
@@ -64,6 +65,7 @@ func (app *application) mount() *gin.Engine {
 func (app *application) registerModules(api *gin.RouterGroup) {
 	modules := []routers.RouterInterface{
 		authModule.NewRouter(app.db),
+		quizModule.NewRouter(app.db),
 	}
 
 	for _, m := range modules {
