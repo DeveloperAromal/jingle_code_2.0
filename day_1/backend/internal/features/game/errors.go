@@ -8,6 +8,7 @@ var (
 	ErrWrongJoinCode     = errors.New("No open game uses this code. Check it and try again.")
 	ErrQuizNotReady      = errors.New("Choose one of your published quizzes with at least one question.")
 	ErrInvalidMove       = errors.New("The game can't move to this step right now.")
+	ErrCannotSchedule    = errors.New("Only the host can set a start time, and only before the game starts.")
 	ErrNoMoreQuestions   = errors.New("There are no more questions. Finish the game.")
 	ErrAnswersClosed     = errors.New("This question isn't accepting answers.")
 	ErrAlreadyAnswered   = errors.New("You've already answered this question.")

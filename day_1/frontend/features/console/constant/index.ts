@@ -15,8 +15,6 @@ export const CONSOLE_TABS = [
   { href: CONSOLE_ROUTES.leaderboard, label: "Leaderboard", icon: Trophy },
 ] as const;
 
-export const JOIN_PATH = "/join";
-
 export const QUIZ_LIMITS = {
   title: 200,
   description: 2000,

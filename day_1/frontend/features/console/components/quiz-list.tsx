@@ -150,7 +150,11 @@ export function QuizList() {
         }}
       </ResourceView>
       {sharedGame ? (
-        <ShareDialog game={sharedGame} onClose={() => setSharedGame(null)} />
+        <ShareDialog
+          game={sharedGame}
+          onChange={setSharedGame}
+          onClose={() => setSharedGame(null)}
+        />
       ) : null}
       {quizToDelete ? (
         <DeleteQuizDialog

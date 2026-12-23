@@ -34,6 +34,7 @@ func (rtr *Router) Register(reg *gin.RouterGroup) {
 	reg.POST("/join", handler.JoinGame)
 	reg.GET("/:gameId", handler.GetGame)
 	reg.PUT("/:gameId/status", handler.SetStatus)
+	reg.PUT("/:gameId/start-time", handler.SetStartTime)
 	reg.POST("/:gameId/answers", handler.Answer)
 	reg.GET("/:gameId/leaderboard", handler.Leaderboard)
 	reg.GET("/:gameId/practice", handler.ListPractice)

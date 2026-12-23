@@ -29,6 +29,7 @@ export const endpoints = {
     join: `${API_URL}/games/join`,
     byId: (gameId: Id) => `${API_URL}/games/${gameId}`,
     status: (gameId: Id) => `${API_URL}/games/${gameId}/status`,
+    startTime: (gameId: Id) => `${API_URL}/games/${gameId}/start-time`,
     answers: (gameId: Id) => `${API_URL}/games/${gameId}/answers`,
     leaderboard: (gameId: Id) => `${API_URL}/games/${gameId}/leaderboard`,
     practice: (gameId: Id) => `${API_URL}/games/${gameId}/practice`,

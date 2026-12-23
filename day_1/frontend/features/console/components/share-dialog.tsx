@@ -3,18 +3,22 @@
 import { QRCodeSVG } from "qrcode.react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
-import { JOIN_PATH } from "../constant";
+import { JOIN_PATH } from "@/features/join/constant";
+import { withJoinCode } from "@/features/join/helpers/join-code";
 import type { Game } from "../types";
 import { CopyButton } from "./copy-button";
+import { StartTimeForm } from "./start-time-form";
 
 export function ShareDialog({
   game,
+  onChange,
   onClose,
 }: {
   game: Game;
+  onChange: (game: Game) => void;
   onClose: () => void;
 }) {
-  const link = `${window.location.origin}${JOIN_PATH}?code=${game.join_code}`;
+  const link = `${window.location.origin}${withJoinCode(JOIN_PATH, game.join_code)}`;
 
   return (
     <Dialog title={`Share ${game.quiz_title}`} onClose={onClose}>
@@ -37,13 +41,14 @@ export function ShareDialog({
           {link}
         </p>
       </div>
-      <div className="grid gap-2">
-        <div className="grid grid-cols-2 gap-2">
-          <CopyButton text={link} label="Copy link" />
-          <CopyButton text={game.join_code} label="Copy code" />
-        </div>
-        <Button onClick={onClose}>Done</Button>
+      <div className="grid grid-cols-2 gap-2">
+        <CopyButton text={link} label="Copy link" />
+        <CopyButton text={game.join_code} label="Copy code" />
       </div>
+      {game.status === "lobby" ? (
+        <StartTimeForm game={game} onChange={onChange} />
+      ) : null}
+      <Button onClick={onClose}>Done</Button>
     </Dialog>
   );
 }

@@ -67,6 +67,13 @@ export async function listHostedGames() {
   return games.filter((game) => game.is_host);
 }
 
+export function setStartTime(gameId: number, startsAt: string | null) {
+  return backendRequest<Game>(endpoints.games.startTime(gameId), {
+    method: "PUT",
+    body: { starts_at: startsAt },
+  });
+}
+
 export function getLeaderboard() {
   return backendRequest<Leaderboard>(endpoints.leaderboard.overall);
 }

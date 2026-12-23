@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"time"
 )
 
 type Repository interface {
@@ -12,6 +13,8 @@ type Repository interface {
 	GetGame(ctx context.Context, gameID, userID int64) (GameModel, error)
 	JoinGame(ctx context.Context, userID int64, joinCode, nickname string) (int64, error)
 	SetStatus(ctx context.Context, gameID, userID int64, status string) error
+	SetStartTime(ctx context.Context, gameID, userID int64, startsAt *time.Time) error
+	StartScheduledGame(ctx context.Context, gameID int64) error
 
 	Answer(ctx context.Context, gameID, userID, optionID int64) error
 	MyAnswer(ctx context.Context, gameID, userID, questionID int64) (*AnswerModel, error)
@@ -79,6 +82,17 @@ func (repo *repository) SetStatus(ctx context.Context, gameID, userID int64, sta
 	}
 
 	return tx.Commit()
+}
+
+func (repo *repository) SetStartTime(ctx context.Context, gameID, userID int64, startsAt *time.Time) error {
+	return execOne(ctx, repo.db, ErrCannotSchedule, SetStartTimeQuery, gameID, userID, startsAt)
+}
+
+// StartScheduledGame changes nothing if another request has already started
+// the game.
+func (repo *repository) StartScheduledGame(ctx context.Context, gameID int64) error {
+	_, err := repo.db.ExecContext(ctx, StartScheduledGameQuery, gameID)
+	return err
 }
 
 func (repo *repository) Answer(ctx context.Context, gameID, userID, optionID int64) error {

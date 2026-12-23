@@ -56,7 +56,9 @@ export type Game = {
   is_host: boolean;
   player_count: number;
   question_count: number;
+  starts_at: string | null;
   created_at: string;
+  server_time: string;
 };
 
 export type LeaderboardEntry = {

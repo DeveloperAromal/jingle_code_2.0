@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button, buttonStyles } from "@/components/ui/button";
 import { CONSOLE_ROUTES, GAME_STATUS_LABELS } from "../constant";
 import { listHostedGames } from "../helpers/console-api";
-import { formatDate, formatNumber } from "../helpers/format";
+import { formatDate, formatDateTime, formatNumber } from "../helpers/format";
 import { useResource } from "../hooks/use-resource";
 import type { Game } from "../types";
 import { DataTable } from "./data-table";
@@ -58,7 +58,10 @@ export function GameList() {
                 },
                 {
                   label: "Status",
-                  render: (game) => GAME_STATUS_LABELS[game.status],
+                  render: (game) =>
+                    game.status === "lobby" && game.starts_at
+                      ? `Starts ${formatDateTime(game.starts_at)}`
+                      : GAME_STATUS_LABELS[game.status],
                 },
                 {
                   label: "Players",
@@ -90,7 +93,14 @@ export function GameList() {
         }
       </ResourceView>
       {sharedGame ? (
-        <ShareDialog game={sharedGame} onClose={() => setSharedGame(null)} />
+        <ShareDialog
+          game={sharedGame}
+          onChange={(game) => {
+            setSharedGame(game);
+            void games.reload();
+          }}
+          onClose={() => setSharedGame(null)}
+        />
       ) : null}
     </div>
   );

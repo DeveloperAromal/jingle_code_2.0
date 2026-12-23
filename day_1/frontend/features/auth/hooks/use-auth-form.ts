@@ -9,6 +9,8 @@ import {
   type ChangeEvent,
   type SubmitEvent,
 } from "react";
+import { JOIN_PATH } from "@/features/join/constant";
+import { readJoinCode, withJoinCode } from "@/features/join/helpers/join-code";
 import { AUTH_ROUTES } from "../constant";
 import type { FieldErrors } from "../types";
 
@@ -67,7 +69,10 @@ export function useAuthForm<T extends object>({
     setIsPending(true);
     try {
       await submit(input);
-      router.replace(AUTH_ROUTES.afterLogin);
+      const code = readJoinCode(new URLSearchParams(window.location.search));
+      router.replace(
+        code ? withJoinCode(JOIN_PATH, code) : AUTH_ROUTES.afterLogin,
+      );
     } catch (error) {
       setFormError(
         error instanceof Error

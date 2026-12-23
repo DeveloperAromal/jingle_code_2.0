@@ -2,6 +2,7 @@ package game
 
 import (
 	"context"
+	"time"
 
 	"github.com/DeveloperAromal/jingle_code_2.0/internal/features/quiz"
 )
@@ -20,6 +21,7 @@ type Service interface {
 	GetGame(ctx context.Context, gameID, userID int64) (GameResponse, error)
 	JoinGame(ctx context.Context, userID int64, joinCode, nickname string) (GameResponse, error)
 	SetStatus(ctx context.Context, gameID, userID int64, status string) (GameResponse, error)
+	SetStartTime(ctx context.Context, gameID, userID int64, startsAt *time.Time) (GameResponse, error)
 
 	Answer(ctx context.Context, gameID, userID, optionID int64) error
 	Leaderboard(ctx context.Context, gameID, userID int64) ([]LeaderboardEntry, error)
@@ -72,6 +74,18 @@ func (srv *service) GetGame(ctx context.Context, gameID, userID int64) (GameResp
 		return GameResponse{}, publicError(err, nil)
 	}
 
+	// Nothing runs in the background, so the first request after the start time
+	// opens the first question.
+	if startIsDue(game) {
+		if err := srv.repo.StartScheduledGame(ctx, gameID); err != nil {
+			return GameResponse{}, ErrInternal
+		}
+		game, err = srv.repo.GetGame(ctx, gameID, userID)
+		if err != nil {
+			return GameResponse{}, publicError(err, nil)
+		}
+	}
+
 	result := GameResponse{GameModel: game}
 	if game.CurrentQuestionID == nil {
 		return result, nil
@@ -113,6 +127,14 @@ func (srv *service) JoinGame(ctx context.Context, userID int64, joinCode, nickna
 
 func (srv *service) SetStatus(ctx context.Context, gameID, userID int64, status string) (GameResponse, error) {
 	if err := srv.repo.SetStatus(ctx, gameID, userID, status); err != nil {
+		return GameResponse{}, publicError(err, nil)
+	}
+
+	return srv.GetGame(ctx, gameID, userID)
+}
+
+func (srv *service) SetStartTime(ctx context.Context, gameID, userID int64, startsAt *time.Time) (GameResponse, error) {
+	if err := srv.repo.SetStartTime(ctx, gameID, userID, startsAt); err != nil {
 		return GameResponse{}, publicError(err, nil)
 	}
 

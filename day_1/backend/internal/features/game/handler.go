@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/DeveloperAromal/jingle_code_2.0/internal/features/auth"
 	formatter "github.com/DeveloperAromal/jingle_code_2.0/pkg/formate"
@@ -77,6 +78,27 @@ func (hdlr *handler) SetStatus(c *gin.Context) {
 
 	game, err := hdlr.srv.SetStatus(c.Request.Context(), gameID, userID(c), req.Status)
 	reply(c, http.StatusOK, game, "Game updated", err)
+}
+
+func (hdlr *handler) SetStartTime(c *gin.Context) {
+	gameID, ok := pathID(c, "gameId")
+	if !ok {
+		writeError(c, ErrGameNotFound)
+		return
+	}
+
+	var req startTimeRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		response.Error(c.Writer, false, http.StatusBadRequest, "Enter a valid start time.")
+		return
+	}
+	if req.StartsAt != nil && !req.StartsAt.After(time.Now()) {
+		response.Error(c.Writer, false, http.StatusBadRequest, "Choose a start time in the future.")
+		return
+	}
+
+	game, err := hdlr.srv.SetStartTime(c.Request.Context(), gameID, userID(c), req.StartsAt)
+	reply(c, http.StatusOK, game, "Start time saved", err)
 }
 
 func (hdlr *handler) Answer(c *gin.Context) {
@@ -178,7 +200,7 @@ func writeError(c *gin.Context, err error) {
 	case errors.Is(err, ErrGameNotFound), errors.Is(err, ErrWrongJoinCode),
 		errors.Is(err, ErrOptionNotFound), errors.Is(err, ErrAttemptNotFound):
 		status, message = http.StatusNotFound, err.Error()
-	case errors.Is(err, ErrQuizNotReady), errors.Is(err, ErrInvalidMove),
+	case errors.Is(err, ErrQuizNotReady), errors.Is(err, ErrInvalidMove), errors.Is(err, ErrCannotSchedule),
 		errors.Is(err, ErrNoMoreQuestions), errors.Is(err, ErrAnswersClosed),
 		errors.Is(err, ErrAlreadyAnswered), errors.Is(err, ErrLeaderboardHidden),
 		errors.Is(err, ErrGameNotFinished):

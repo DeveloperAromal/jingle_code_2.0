@@ -96,6 +96,11 @@ type statusRequest struct {
 	Status string `json:"status" binding:"required,oneof=question reveal leaderboard finished"`
 }
 
+// startTimeRequest clears the start time when starts_at is null.
+type startTimeRequest struct {
+	StartsAt *time.Time `json:"starts_at"`
+}
+
 type answerRequest struct {
 	OptionID int64 `json:"option_id" binding:"required,min=1"`
 }

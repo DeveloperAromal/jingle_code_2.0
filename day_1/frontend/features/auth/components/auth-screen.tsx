@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { AuthLink } from "./auth-link";
 
 type AuthScreenProps = {
   title: string;
@@ -15,12 +15,12 @@ export function AuthScreen({ title, prompt, link, children }: AuthScreenProps) {
         <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
         <p className="text-sm text-muted-foreground">
           {prompt}{" "}
-          <Link
+          <AuthLink
             href={link.href}
             className="rounded-sm font-medium text-primary underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {link.label}
-          </Link>
+          </AuthLink>
         </p>
       </div>
       {children}

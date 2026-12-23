@@ -66,7 +66,7 @@ const OpenNextQuestionQuery = `
 		current_question_id = next.id,
 		question_opened_at = now(),
 		question_closes_at = now() + make_interval(secs => next.time_limit_sec),
-		starts_at = COALESCE(g.starts_at, now())
+		starts_at = LEAST(g.starts_at, now())
 	FROM (
 		SELECT q.id, q.time_limit_sec
 		FROM games current
@@ -78,6 +78,33 @@ const OpenNextQuestionQuery = `
 		LIMIT 1
 	) next
 	WHERE g.id = $1
+`
+
+const SetStartTimeQuery = `
+	UPDATE games
+	SET starts_at = $3::timestamptz
+	WHERE id = $1
+		AND created_by = $2
+		AND status = 'lobby'
+`
+
+const StartScheduledGameQuery = `
+	UPDATE games g
+	SET status = 'question',
+		current_question_id = first.id,
+		question_opened_at = now(),
+		question_closes_at = now() + make_interval(secs => first.time_limit_sec)
+	FROM (
+		SELECT q.id, q.time_limit_sec
+		FROM games scheduled
+		INNER JOIN questions q ON q.quiz_id = scheduled.quiz_id
+		WHERE scheduled.id = $1
+		ORDER BY q.position
+		LIMIT 1
+	) first
+	WHERE g.id = $1
+		AND g.status = 'lobby'
+		AND g.starts_at <= now()
 `
 
 const SetStatusQuery = `

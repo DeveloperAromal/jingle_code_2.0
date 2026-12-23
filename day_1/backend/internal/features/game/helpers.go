@@ -24,6 +24,7 @@ var safeErrors = []error{
 	ErrWrongJoinCode,
 	ErrQuizNotReady,
 	ErrInvalidMove,
+	ErrCannotSchedule,
 	ErrNoMoreQuestions,
 	ErrOptionNotFound,
 	ErrAttemptNotFound,
@@ -31,6 +32,10 @@ var safeErrors = []error{
 
 func canMove(from, to string) bool {
 	return slices.Contains(nextStatuses[from], to)
+}
+
+func startIsDue(game GameModel) bool {
+	return game.Status == StatusLobby && game.StartsAt != nil && !game.StartsAt.After(game.ServerTime)
 }
 
 func pathID(c *gin.Context, name string) (int64, bool) {
