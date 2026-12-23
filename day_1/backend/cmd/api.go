@@ -14,6 +14,7 @@ import (
 
 	authModule "github.com/DeveloperAromal/jingle_code_2.0/internal/features/auth"
 	gameModule "github.com/DeveloperAromal/jingle_code_2.0/internal/features/game"
+	leaderboardModule "github.com/DeveloperAromal/jingle_code_2.0/internal/features/leaderboard"
 	quizModule "github.com/DeveloperAromal/jingle_code_2.0/internal/features/quiz"
 	routers "github.com/DeveloperAromal/jingle_code_2.0/internal/interfaces"
 )
@@ -68,6 +69,7 @@ func (app *application) registerModules(api *gin.RouterGroup) {
 		authModule.NewRouter(app.db),
 		quizModule.NewRouter(app.db),
 		gameModule.NewRouter(app.db),
+		leaderboardModule.NewRouter(app.db),
 	}
 
 	for _, m := range modules {
