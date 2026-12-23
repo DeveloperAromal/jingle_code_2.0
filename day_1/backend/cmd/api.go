@@ -30,8 +30,6 @@ var defaultOrigins = []string{
 	"http://localhost:3000",
 	"http://192.168.220.33:3000",
 	"http://10.163.51.223:3000",
-	"https://looope.vercel.app",
-	"https://looope-partner.vercel.app",
 }
 
 type config struct {

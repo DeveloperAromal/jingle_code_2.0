@@ -47,7 +47,6 @@ func PostgresConnection(connStr string) *sql.DB {
 		logger.Error(fmt.Sprintf("database not reachable: %s", err))
 		os.Exit(1)
 	}
-	fmt.Println(connStr)
 	logger.Success("connected to database")
 
 	return conn

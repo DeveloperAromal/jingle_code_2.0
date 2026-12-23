@@ -1,6 +1,7 @@
 package hashing
 
 import (
+	"errors"
 	"fmt"
 	"os"
 
@@ -44,6 +45,9 @@ func (al *algo) ComparePasswordHash(password string, hash string) (bool, error) 
 	pepperedHash := sha256.Sum256([]byte(password + salt))
 
 	err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(pepperedHash[:]))
+	if errors.Is(err, bcrypt.ErrMismatchedHashAndPassword) {
+		return false, nil
+	}
 	if err != nil {
 		return false, err
 	}
