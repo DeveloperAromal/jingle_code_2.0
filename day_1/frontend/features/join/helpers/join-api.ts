@@ -8,7 +8,3 @@ export function joinGame(input: JoinInput) {
     body: input,
   });
 }
-
-export function getGame(gameId: number) {
-  return backendRequest<Game>(endpoints.games.byId(gameId));
-}

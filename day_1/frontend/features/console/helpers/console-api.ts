@@ -62,9 +62,8 @@ export function deleteQuestion(quizId: number, questionId: number) {
   });
 }
 
-export async function listHostedGames() {
-  const games = await backendRequest<Game[]>(endpoints.games.all);
-  return games.filter((game) => game.is_host);
+export function listGames() {
+  return backendRequest<Game[]>(endpoints.games.all);
 }
 
 export function setStartTime(gameId: number, startsAt: string | null) {
@@ -92,9 +91,10 @@ export async function shareQuiz(quizId: number): Promise<Game> {
     throw new Error("Add at least one question before you share this quiz.");
   }
 
-  const games = await listHostedGames();
+  const games = await listGames();
   const openGame = games.find(
-    (game) => game.quiz_id === quizId && game.status === "lobby",
+    (game) =>
+      game.is_host && game.quiz_id === quizId && game.status === "lobby",
   );
   if (openGame) return openGame;
 

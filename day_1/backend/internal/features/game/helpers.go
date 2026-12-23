@@ -38,6 +38,10 @@ func startIsDue(game GameModel) bool {
 	return game.Status == StatusLobby && game.StartsAt != nil && !game.StartsAt.After(game.ServerTime)
 }
 
+func timeIsUp(game GameModel) bool {
+	return game.Status == StatusQuestion && game.QuestionClosesAt != nil && !game.QuestionClosesAt.After(game.ServerTime)
+}
+
 func pathID(c *gin.Context, name string) (int64, bool) {
 	id, err := strconv.ParseInt(c.Param(name), 10, 64)
 	return id, err == nil && id > 0

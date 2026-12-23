@@ -1,26 +1,45 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { BackendError } from "@/config/backend";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { errorMessage } from "@/features/console/helpers/errors";
-import type { Game } from "@/features/console/types";
 import { GAME_REFRESH_MS } from "../constant";
-import { getGame } from "../helpers/join-api";
+import { getGame } from "../helpers/play-api";
+import type { LiveGame } from "../types";
 
 type GameState = {
-  game: Game | null;
+  game: LiveGame | null;
   error: string | null;
   clockOffset: number;
 };
 
+function loaded(game: LiveGame): GameState {
+  return {
+    game,
+    error: null,
+    clockOffset: Date.parse(game.server_time) - Date.now(),
+  };
+}
+
 export function useGame(gameId: number) {
   const { refresh } = useAuth();
+  const [version, setVersion] = useState(0);
   const [state, setState] = useState<GameState>({
     game: null,
     error: null,
     clockOffset: 0,
   });
+
+  const reload = useCallback(() => setVersion((current) => current + 1), []);
+
+  const update = useCallback(
+    (game: LiveGame) => {
+      setState(loaded(game));
+      reload();
+    },
+    [reload],
+  );
 
   useEffect(() => {
     let isActive = true;
@@ -32,11 +51,7 @@ export function useGame(gameId: number) {
       try {
         const game = await getGame(gameId);
         if (!isActive) return;
-        setState({
-          game,
-          error: null,
-          clockOffset: Date.parse(game.server_time) - Date.now(),
-        });
+        setState(loaded(game));
         isDone = game.status === "finished";
       } catch (error) {
         if (!isActive) return;
@@ -61,7 +76,7 @@ export function useGame(gameId: number) {
       isActive = false;
       clearTimeout(timer);
     };
-  }, [gameId, refresh]);
+  }, [gameId, refresh, version]);
 
-  return state;
+  return { ...state, reload, update };
 }

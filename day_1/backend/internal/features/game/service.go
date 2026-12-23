@@ -75,9 +75,16 @@ func (srv *service) GetGame(ctx context.Context, gameID, userID int64) (GameResp
 	}
 
 	// Nothing runs in the background, so the first request after the start time
-	// opens the first question.
-	if startIsDue(game) {
-		if err := srv.repo.StartScheduledGame(ctx, gameID); err != nil {
+	// opens the first question, and the first one after a question's time is up
+	// shows its answer.
+	starting, closing := startIsDue(game), timeIsUp(game)
+	if starting || closing {
+		if starting {
+			err = srv.repo.StartScheduledGame(ctx, gameID)
+		} else {
+			err = srv.repo.CloseQuestion(ctx, gameID)
+		}
+		if err != nil {
 			return GameResponse{}, ErrInternal
 		}
 		game, err = srv.repo.GetGame(ctx, gameID, userID)

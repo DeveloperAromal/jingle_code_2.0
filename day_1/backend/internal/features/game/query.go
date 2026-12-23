@@ -20,6 +20,8 @@ const selectGames = `
 	SELECT g.id, g.quiz_id, q.title, g.join_code, g.status, g.created_by = $1,
 		(SELECT COUNT(*) FROM game_participants WHERE game_id = g.id),
 		(SELECT COUNT(*) FROM questions WHERE quiz_id = g.quiz_id),
+		(SELECT COUNT(*) FROM game_answers
+			WHERE game_id = g.id AND question_id = g.current_question_id),
 		g.current_question_id, g.question_opened_at, g.question_closes_at,
 		g.starts_at, g.ended_at, g.created_at, now()
 	FROM games g
@@ -105,6 +107,14 @@ const StartScheduledGameQuery = `
 	WHERE g.id = $1
 		AND g.status = 'lobby'
 		AND g.starts_at <= now()
+`
+
+const CloseQuestionQuery = `
+	UPDATE games
+	SET status = 'reveal'
+	WHERE id = $1
+		AND status = 'question'
+		AND question_closes_at <= now()
 `
 
 const SetStatusQuery = `

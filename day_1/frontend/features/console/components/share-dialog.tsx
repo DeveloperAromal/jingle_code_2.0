@@ -1,20 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonStyles } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { JOIN_PATH } from "@/features/join/constant";
 import { withJoinCode } from "@/features/join/helpers/join-code";
+import { CONSOLE_ROUTES } from "../constant";
 import type { Game } from "../types";
 import { CopyButton } from "./copy-button";
 import { StartTimeForm } from "./start-time-form";
 
 export function ShareDialog({
   game,
+  isHosting = false,
   onChange,
   onClose,
 }: {
   game: Game;
+  isHosting?: boolean;
   onChange: (game: Game) => void;
   onClose: () => void;
 }) {
@@ -48,7 +52,22 @@ export function ShareDialog({
       {game.status === "lobby" ? (
         <StartTimeForm game={game} onChange={onChange} />
       ) : null}
-      <Button onClick={onClose}>Done</Button>
+      {isHosting ? (
+        <Button onClick={onClose}>Done</Button>
+      ) : (
+        <div className="grid grid-cols-2 gap-2">
+          <Button variant="outline" onClick={onClose}>
+            Done
+          </Button>
+          <Link
+            href={`${CONSOLE_ROUTES.games}/${game.id}`}
+            onClick={onClose}
+            className={buttonStyles()}
+          >
+            Host game
+          </Link>
+        </div>
+      )}
     </Dialog>
   );
 }

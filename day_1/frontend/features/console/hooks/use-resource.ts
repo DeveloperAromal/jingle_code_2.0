@@ -10,7 +10,7 @@ type ResourceState<T> = {
   error: string | null;
 };
 
-export function useResource<T>(load: () => Promise<T>) {
+export function useResource<T>(load: () => Promise<T>, version = 0) {
   const { refresh } = useAuth();
   const latest = useRef(0);
   const [state, setState] = useState<ResourceState<T>>({
@@ -38,7 +38,7 @@ export function useResource<T>(load: () => Promise<T>) {
 
   useEffect(() => {
     void reload();
-  }, [reload]);
+  }, [reload, version]);
 
   return { ...state, reload, clear };
 }

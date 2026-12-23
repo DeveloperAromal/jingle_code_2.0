@@ -3,9 +3,9 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { PlayerGame } from "@/features/play/components/player-game";
 import { readJoinCode } from "../helpers/join-code";
 import { JoinForm } from "./join-form";
-import { WaitingRoom } from "./waiting-room";
 
 function CurrentView() {
   const { user } = useAuth();
@@ -14,7 +14,7 @@ function CurrentView() {
   const code = readJoinCode(params);
 
   if (user && Number.isSafeInteger(gameId) && gameId > 0) {
-    return <WaitingRoom key={gameId} gameId={gameId} />;
+    return <PlayerGame key={gameId} gameId={gameId} />;
   }
   return <JoinForm key={code} initialCode={code} />;
 }

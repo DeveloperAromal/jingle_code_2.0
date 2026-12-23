@@ -15,6 +15,7 @@ type Repository interface {
 	SetStatus(ctx context.Context, gameID, userID int64, status string) error
 	SetStartTime(ctx context.Context, gameID, userID int64, startsAt *time.Time) error
 	StartScheduledGame(ctx context.Context, gameID int64) error
+	CloseQuestion(ctx context.Context, gameID int64) error
 
 	Answer(ctx context.Context, gameID, userID, optionID int64) error
 	MyAnswer(ctx context.Context, gameID, userID, questionID int64) (*AnswerModel, error)
@@ -95,6 +96,13 @@ func (repo *repository) StartScheduledGame(ctx context.Context, gameID int64) er
 	return err
 }
 
+// CloseQuestion changes nothing if the question is still open or the host has
+// already moved on.
+func (repo *repository) CloseQuestion(ctx context.Context, gameID int64) error {
+	_, err := repo.db.ExecContext(ctx, CloseQuestionQuery, gameID)
+	return err
+}
+
 func (repo *repository) Answer(ctx context.Context, gameID, userID, optionID int64) error {
 	return execOne(ctx, repo.db, ErrOptionNotFound, AnswerQuery, gameID, userID, optionID)
 }
@@ -171,6 +179,7 @@ func scanGame(row scanner) (GameModel, error) {
 		&game.IsHost,
 		&game.PlayerCount,
 		&game.QuestionCount,
+		&game.AnswerCount,
 		&game.CurrentQuestionID,
 		&game.QuestionOpenedAt,
 		&game.QuestionClosesAt,

@@ -19,6 +19,7 @@ type GameModel struct {
 	IsHost            bool       `json:"is_host"`
 	PlayerCount       int        `json:"player_count"`
 	QuestionCount     int        `json:"question_count"`
+	AnswerCount       int        `json:"answer_count"`
 	CurrentQuestionID *int64     `json:"current_question_id"`
 	QuestionOpenedAt  *time.Time `json:"question_opened_at"`
 	QuestionClosesAt  *time.Time `json:"question_closes_at"`
