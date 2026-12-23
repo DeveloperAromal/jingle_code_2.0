@@ -4,6 +4,7 @@ import Link from "next/link";
 import { buttonStyles } from "@/components/ui/button";
 import { JoinHeader } from "@/features/join/components/join-header";
 import { JOIN_PATH } from "@/features/join/constant";
+import { formatNumber } from "@/features/console/helpers/format";
 import { formatPlace } from "../helpers/format";
 import { stepKey } from "../helpers/game";
 import { useGame } from "../hooks/use-game";
@@ -45,7 +46,7 @@ function CurrentStep({ game, clockOffset, reload }: CurrentStepProps) {
       gameId={game.id}
       title={(mine, scores) =>
         mine
-          ? `You're ${formatPlace(mine.rank)} of ${scores.length}`
+          ? `You're ${formatPlace(mine.rank)} of ${formatNumber(scores.length)}`
           : "Scores so far"
       }
     />

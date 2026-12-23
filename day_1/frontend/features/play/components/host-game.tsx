@@ -6,12 +6,14 @@ import { PageHeader } from "@/features/console/components/page-header";
 import { StatusMessage } from "@/features/console/components/status-message";
 import { CONSOLE_ROUTES } from "@/features/console/constant";
 import { stepKey } from "../helpers/game";
+import { hostResult } from "../helpers/result-card";
 import { useGame } from "../hooks/use-game";
 import type { LiveGame, Score } from "../types";
 import { HostControls } from "./host-controls";
 import { HostLobby } from "./host-lobby";
 import { HostQuestion } from "./host-question";
 import { ScoreList } from "./score-list";
+import { ShareResult } from "./share-result";
 
 function winnerTitle(scores: Score[]) {
   const winners = scores.filter((score) => score.rank === 1);
@@ -49,6 +51,11 @@ function CurrentStep({ game, clockOffset, reload }: CurrentStepProps) {
       isComplete={isFinished}
       title={(_, scores) =>
         isFinished ? winnerTitle(scores) : "Scores so far"
+      }
+      action={(_, scores) =>
+        isFinished && scores.length > 0 ? (
+          <ShareResult getCard={() => hostResult(game, scores)} />
+        ) : null
       }
     />
   );

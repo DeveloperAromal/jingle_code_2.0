@@ -54,3 +54,11 @@ export type ReplayResult = {
   is_correct: boolean;
   correct_option_id: number;
 };
+
+export type ResultCard = {
+  quizTitle: string;
+  headline: string;
+  detail: string;
+  post: string;
+  bars: { score: number; isHighlighted: boolean }[];
+};

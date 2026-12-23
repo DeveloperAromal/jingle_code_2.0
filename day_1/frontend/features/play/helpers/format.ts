@@ -24,5 +24,5 @@ const ordinalEndings: Partial<Record<Intl.LDMLPluralRule, string>> = {
 };
 
 export function formatPlace(rank: number) {
-  return `${rank}${ordinalEndings[ordinalRules.select(rank)] ?? "th"}`;
+  return `${rank.toLocaleString()}${ordinalEndings[ordinalRules.select(rank)] ?? "th"}`;
 }

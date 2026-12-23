@@ -14,7 +14,7 @@ type ScoreListProps = {
   gameId: number;
   title: (mine: Score | undefined, scores: Score[]) => string;
   isComplete?: boolean;
-  action?: ReactNode;
+  action?: (mine: Score | undefined, scores: Score[]) => ReactNode;
 };
 
 export function ScoreList({
@@ -42,7 +42,7 @@ export function ScoreList({
               >
                 {title(mine, all)}
               </h1>
-              {action}
+              {action?.(mine, all)}
             </div>
             {rows.length === 0 ? (
               <p className="text-sm text-muted-foreground">
