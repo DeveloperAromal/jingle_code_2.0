@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { AUTH_ROUTES } from "@/features/auth/constant";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { ConsoleSidebar } from "./console-sidebar";
-import { LogoutButton } from "./logout-button";
 import { StatusMessage } from "./status-message";
 
 export function ConsoleShell({ children }: { children: ReactNode }) {
@@ -34,21 +33,6 @@ export function ConsoleShell({ children }: { children: ReactNode }) {
           ) : (
             <p className="text-sm text-muted-foreground">Loading…</p>
           )}
-        </main>
-        {children}
-      </>
-    );
-  }
-
-  if (user.role !== "admin") {
-    return (
-      <>
-        <main className="grid flex-1 place-items-center p-6">
-          <StatusMessage
-            title="The console is for admins"
-            message={`${user.email} doesn't have admin access, so it can't create or share quizzes.`}
-            action={<LogoutButton />}
-          />
         </main>
         {children}
       </>

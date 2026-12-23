@@ -32,16 +32,6 @@ func RequireLogin(db *sql.DB) gin.HandlerFunc {
 	}
 }
 
-// RequireAdmin rejects users who aren't admins. Use it after RequireLogin.
-func RequireAdmin(c *gin.Context) {
-	if CurrentSession(c).User.Role != "admin" {
-		writeError(c, ErrForbidden)
-		c.Abort()
-		return
-	}
-	c.Next()
-}
-
 // CurrentSession returns the session that RequireLogin stored.
 func CurrentSession(c *gin.Context) SessionResponse {
 	return c.MustGet(sessionKey).(SessionResponse)

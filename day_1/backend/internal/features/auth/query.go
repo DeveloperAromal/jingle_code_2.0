@@ -18,7 +18,7 @@ const UserExistsQuery = `
 `
 
 const LoginQuery = `
-	SELECT id, password_hash, role
+	SELECT id, password_hash
 	FROM users
 	WHERE lower(email) = lower($1)
 `
@@ -35,7 +35,7 @@ const SessionCreationQuery = `
 `
 
 const MeQuery = `
-	SELECT u.id, u.name, u.email, u.role, s.expired_at
+	SELECT u.id, u.name, u.email, s.expired_at
 	FROM sessions s
 	INNER JOIN users u ON u.id = s.user_id
 	WHERE s.token_hash = $1

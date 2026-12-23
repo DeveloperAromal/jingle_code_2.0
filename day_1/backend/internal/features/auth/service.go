@@ -68,7 +68,6 @@ func (srv *service) Signup(ctx context.Context, user UserModel) (UserModel, erro
 	}
 
 	created.Password = ""
-	created.Role = "user"
 	return created, nil
 }
 

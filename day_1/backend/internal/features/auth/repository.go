@@ -37,7 +37,7 @@ func (repo *repository) Login(ctx context.Context, email string) (UserModel, err
 	user := UserModel{Email: email}
 
 	err := repo.db.QueryRowContext(ctx, LoginQuery, email).
-		Scan(&user.ID, &user.Password, &user.Role)
+		Scan(&user.ID, &user.Password)
 
 	return user, err
 }
@@ -61,7 +61,6 @@ func (repo *repository) ME(ctx context.Context, tokenHash string) (SessionRespon
 		&me.User.ID,
 		&me.User.Name,
 		&me.User.Email,
-		&me.User.Role,
 		&me.Session.ExpiresAt,
 	)
 

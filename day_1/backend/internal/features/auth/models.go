@@ -7,7 +7,6 @@ type UserModel struct {
 	Name      string    `json:"name"`
 	Email     string    `json:"email"`
 	Password  string    `json:"password,omitempty"`
-	Role      string    `json:"role"`
 	CreatedAt time.Time `json:"created_at"`
 }
 
@@ -28,7 +27,6 @@ type SessionResponse struct {
 		ID    int64  `json:"id"`
 		Name  string `json:"name"`
 		Email string `json:"email"`
-		Role  string `json:"role"`
 	} `json:"user"`
 	Session struct {
 		ExpiresAt time.Time `json:"expires_at"`

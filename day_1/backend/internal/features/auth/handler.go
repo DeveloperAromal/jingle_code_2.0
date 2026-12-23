@@ -100,8 +100,6 @@ func writeError(c *gin.Context, err error) {
 	switch {
 	case errors.Is(err, ErrInvalidCredentials), errors.Is(err, ErrUnauthorized):
 		status, message = http.StatusUnauthorized, err.Error()
-	case errors.Is(err, ErrForbidden):
-		status, message = http.StatusForbidden, err.Error()
 	case errors.Is(err, ErrEmailTaken):
 		status, message = http.StatusConflict, err.Error()
 	}

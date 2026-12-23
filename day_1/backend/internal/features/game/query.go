@@ -9,6 +9,7 @@ const CreateGameQuery = `
 	SELECT q.id, $2::bigint
 	FROM quizzes q
 	WHERE q.id = $1
+		AND q.created_by = $2
 		AND q.is_published
 		AND EXISTS (SELECT 1 FROM questions WHERE quiz_id = q.id)
 	RETURNING id

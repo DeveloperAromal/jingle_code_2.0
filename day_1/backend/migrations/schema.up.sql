@@ -1,13 +1,10 @@
 BEGIN;
 
-CREATE TYPE user_role AS ENUM ('admin', 'user');
-
 CREATE TABLE users (
     id            BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name          TEXT        NOT NULL,
     email         TEXT        NOT NULL,
     password_hash TEXT        NOT NULL,
-    role          user_role   NOT NULL DEFAULT 'user',
     created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX users_email_uq ON users (lower(email));
@@ -113,19 +110,6 @@ SELECT p.game_id,
 FROM game_participants p
 LEFT JOIN game_answers a ON a.game_id = p.game_id AND a.user_id = p.user_id
 GROUP BY p.game_id, p.user_id, p.nickname;
-
-CREATE FUNCTION require_admin() RETURNS trigger LANGUAGE plpgsql AS $$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM users WHERE id = NEW.created_by AND role = 'admin') THEN
-        RAISE EXCEPTION 'user % is not an admin', NEW.created_by;
-    END IF;
-    RETURN NEW;
-END $$;
-
-CREATE TRIGGER quizzes_admin_only BEFORE INSERT OR UPDATE OF created_by ON quizzes
-    FOR EACH ROW EXECUTE FUNCTION require_admin();
-CREATE TRIGGER games_admin_only BEFORE INSERT OR UPDATE OF created_by ON games
-    FOR EACH ROW EXECUTE FUNCTION require_admin();
 
 CREATE FUNCTION score_answer() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE

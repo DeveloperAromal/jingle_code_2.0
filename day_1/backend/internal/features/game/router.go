@@ -30,15 +30,14 @@ func (rtr *Router) Register(reg *gin.RouterGroup) {
 	reg.Use(auth.RequireLogin(rtr.db))
 
 	reg.GET("", handler.ListGames)
+	reg.POST("", handler.CreateGame)
 	reg.POST("/join", handler.JoinGame)
 	reg.GET("/:gameId", handler.GetGame)
+	reg.PUT("/:gameId/status", handler.SetStatus)
 	reg.POST("/:gameId/answers", handler.Answer)
 	reg.GET("/:gameId/leaderboard", handler.Leaderboard)
 	reg.GET("/:gameId/practice", handler.ListPractice)
 	reg.POST("/:gameId/practice", handler.StartPractice)
 	reg.POST("/:gameId/practice/:attemptId/answers", handler.AnswerPractice)
 
-	admin := reg.Group("", auth.RequireAdmin)
-	admin.POST("", handler.CreateGame)
-	admin.PUT("/:gameId/status", handler.SetStatus)
 }

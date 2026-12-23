@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { AdminOnly } from "@/features/console/components/admin-only";
+import { SignedInOnly } from "@/features/console/components/signed-in-only";
 import { EditQuiz } from "@/features/console/components/edit-quiz";
 
 export const metadata: Metadata = { title: "Edit quiz" };
@@ -11,15 +11,15 @@ export default function EditQuizPage({
   return (
     <Suspense
       fallback={
-        <AdminOnly>
+        <SignedInOnly>
           <p className="text-sm text-muted-foreground">Loading…</p>
-        </AdminOnly>
+        </SignedInOnly>
       }
     >
       {params.then(({ quizId }) => (
-        <AdminOnly>
+        <SignedInOnly>
           <EditQuiz quizId={Number(quizId)} />
-        </AdminOnly>
+        </SignedInOnly>
       ))}
     </Suspense>
   );

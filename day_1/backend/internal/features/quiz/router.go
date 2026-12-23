@@ -30,11 +30,10 @@ func (rtr *Router) Register(reg *gin.RouterGroup) {
 
 	reg.GET("", handler.ListQuizzes)
 	reg.GET("/:quizId", handler.GetQuiz)
-	admin := reg.Group("", auth.RequireAdmin)
-	admin.POST("", handler.CreateQuiz)
-	admin.PUT("/:quizId", handler.UpdateQuiz)
-	admin.DELETE("/:quizId", handler.DeleteQuiz)
-	admin.POST("/:quizId/questions", handler.CreateQuestion)
-	admin.PUT("/:quizId/questions/:questionId", handler.UpdateQuestion)
-	admin.DELETE("/:quizId/questions/:questionId", handler.DeleteQuestion)
+	reg.POST("", handler.CreateQuiz)
+	reg.PUT("/:quizId", handler.UpdateQuiz)
+	reg.DELETE("/:quizId", handler.DeleteQuiz)
+	reg.POST("/:quizId/questions", handler.CreateQuestion)
+	reg.PUT("/:quizId/questions/:questionId", handler.UpdateQuestion)
+	reg.DELETE("/:quizId/questions/:questionId", handler.DeleteQuestion)
 }
