@@ -1,3 +1,4 @@
+import { CirclePlus, Gamepad2, ListChecks, Trophy } from "lucide-react";
 import type { GameStatus } from "../types";
 
 export const CONSOLE_ROUTES = {
@@ -8,10 +9,10 @@ export const CONSOLE_ROUTES = {
 } as const;
 
 export const CONSOLE_TABS = [
-  { href: CONSOLE_ROUTES.create, label: "Create quiz" },
-  { href: CONSOLE_ROUTES.quizzes, label: "My quizzes" },
-  { href: CONSOLE_ROUTES.games, label: "Games" },
-  { href: CONSOLE_ROUTES.leaderboard, label: "Leaderboard" },
+  { href: CONSOLE_ROUTES.create, label: "Create quiz", icon: CirclePlus },
+  { href: CONSOLE_ROUTES.quizzes, label: "My quizzes", icon: ListChecks },
+  { href: CONSOLE_ROUTES.games, label: "Games", icon: Gamepad2 },
+  { href: CONSOLE_ROUTES.leaderboard, label: "Leaderboard", icon: Trophy },
 ] as const;
 
 export const JOIN_PATH = "/join";

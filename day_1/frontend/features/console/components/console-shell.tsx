@@ -20,32 +20,38 @@ export function ConsoleShell({ children }: { children: ReactNode }) {
 
   if (!user) {
     return (
-      <main className="grid flex-1 place-items-center p-6">
-        {error ? (
-          <StatusMessage
-            message={error}
-            action={
-              <Button variant="outline" onClick={() => void refresh()}>
-                Try again
-              </Button>
-            }
-          />
-        ) : (
-          <p className="text-sm text-muted-foreground">Loading…</p>
-        )}
-      </main>
+      <>
+        <main className="grid flex-1 place-items-center p-6">
+          {error ? (
+            <StatusMessage
+              message={error}
+              action={
+                <Button variant="outline" onClick={() => void refresh()}>
+                  Try again
+                </Button>
+              }
+            />
+          ) : (
+            <p className="text-sm text-muted-foreground">Loading…</p>
+          )}
+        </main>
+        {children}
+      </>
     );
   }
 
   if (user.role !== "admin") {
     return (
-      <main className="grid flex-1 place-items-center p-6">
-        <StatusMessage
-          title="The console is for admins"
-          message={`${user.email} doesn't have admin access, so it can't create or share quizzes.`}
-          action={<LogoutButton />}
-        />
-      </main>
+      <>
+        <main className="grid flex-1 place-items-center p-6">
+          <StatusMessage
+            title="The console is for admins"
+            message={`${user.email} doesn't have admin access, so it can't create or share quizzes.`}
+            action={<LogoutButton />}
+          />
+        </main>
+        {children}
+      </>
     );
   }
 

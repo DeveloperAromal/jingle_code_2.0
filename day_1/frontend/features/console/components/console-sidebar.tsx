@@ -8,7 +8,7 @@ import { CONSOLE_TABS } from "../constant";
 import { LogoutButton } from "./logout-button";
 
 function Tabs({ pathname }: { pathname: string | null }) {
-  return CONSOLE_TABS.map(({ href, label }) => {
+  return CONSOLE_TABS.map(({ href, label, icon: Icon }) => {
     const isActive = pathname === href || pathname?.startsWith(`${href}/`);
 
     return (
@@ -16,12 +16,13 @@ function Tabs({ pathname }: { pathname: string | null }) {
         key={href}
         href={href}
         aria-current={isActive ? "page" : undefined}
-        className={`flex h-9 shrink-0 items-center rounded-md px-3 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-inset ${
+        className={`flex h-9 shrink-0 items-center gap-2.5 rounded-md px-3 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset ${
           isActive
-            ? "bg-muted font-medium text-foreground"
-            : "text-muted-foreground hover:text-foreground"
+            ? "bg-accent font-medium text-accent-foreground"
+            : "text-muted-foreground hover:bg-muted hover:text-foreground"
         }`}
       >
+        <Icon aria-hidden className="size-4 shrink-0" />
         {label}
       </Link>
     );

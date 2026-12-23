@@ -31,7 +31,7 @@ export function DataTable<T>({
               <th
                 key={label}
                 scope="col"
-                className={`py-2.5 pr-6 font-normal whitespace-nowrap last:pr-0 ${isNumber ? "text-right" : ""}`}
+                className={`py-2.5 px-3 font-normal whitespace-nowrap ${isNumber ? "text-right" : ""}`}
               >
                 {label}
               </th>
@@ -42,12 +42,12 @@ export function DataTable<T>({
           {rows.map((row) => (
             <tr
               key={rowKey(row)}
-              className={`border-b border-border ${isHighlighted?.(row) ? "font-semibold" : ""}`}
+              className={`border-b border-border ${isHighlighted?.(row) ? "bg-accent font-semibold text-accent-foreground" : ""}`}
             >
               {columns.map(({ label, isNumber, render }) => (
                 <td
                   key={label}
-                  className={`h-14 pr-6 whitespace-nowrap last:pr-0 ${isNumber ? "text-right tabular-nums" : ""}`}
+                  className={`h-14 px-3 whitespace-nowrap ${isNumber ? "text-right tabular-nums" : ""}`}
                 >
                   {render(row)}
                 </td>

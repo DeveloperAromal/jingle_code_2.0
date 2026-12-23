@@ -17,7 +17,7 @@ export function AuthScreen({ title, prompt, link, children }: AuthScreenProps) {
           {prompt}{" "}
           <Link
             href={link.href}
-            className="rounded-sm font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="rounded-sm font-medium text-primary underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {link.label}
           </Link>

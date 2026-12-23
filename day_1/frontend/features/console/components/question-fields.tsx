@@ -97,7 +97,7 @@ export function QuestionFields({
               checked={correctKey === option.key}
               aria-label={`Option ${index + 1} is correct`}
               onChange={() => onChange({ correctKey: option.key })}
-              className="size-4 shrink-0 accent-foreground outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="size-4 shrink-0 accent-primary outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             />
             <Input
               value={option.text}

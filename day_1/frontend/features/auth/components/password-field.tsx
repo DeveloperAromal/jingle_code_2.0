@@ -27,7 +27,7 @@ export function PasswordField(props: PasswordFieldProps) {
           aria-label={isVisible ? "Hide password" : "Show password"}
           aria-controls={props.id}
           onClick={() => setIsVisible((visible) => !visible)}
-          className="absolute inset-y-1 right-1 rounded-sm px-2 text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-foreground"
+          className="absolute inset-y-1 right-1 rounded-sm px-2 text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           {isVisible ? "Hide" : "Show"}
         </button>

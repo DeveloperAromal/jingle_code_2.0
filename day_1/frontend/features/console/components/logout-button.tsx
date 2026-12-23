@@ -1,5 +1,6 @@
 "use client";
 
+import { LogOut } from "lucide-react";
 import { useState, type ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/hooks/use-auth";
@@ -38,6 +39,7 @@ export function LogoutButton(props: LogoutButtonProps) {
       isPending={isPending}
       onClick={handleLogout}
     >
+      <LogOut aria-hidden className="size-4 shrink-0" />
       {label}
     </Button>
   );

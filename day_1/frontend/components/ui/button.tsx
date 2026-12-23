@@ -25,7 +25,7 @@ export function buttonStyles({
   variant = "primary",
   size = "default",
 }: ButtonStyle = {}) {
-  return `inline-flex shrink-0 items-center justify-center rounded-md text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-disabled:cursor-default aria-disabled:opacity-60 ${variants[variant]} ${sizes[size]}`;
+  return `inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-disabled:cursor-default aria-disabled:opacity-60 ${variants[variant]} ${sizes[size]}`;
 }
 
 type ButtonProps = ComponentProps<"button"> &

@@ -82,12 +82,19 @@ export function QuizList() {
                   <div className="grid min-w-0 gap-1">
                     <Link
                       href={`${CONSOLE_ROUTES.quizzes}/${quiz.id}`}
-                      className="justify-self-start rounded-sm font-medium break-words underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-foreground"
+                      className="justify-self-start rounded-sm font-medium break-words underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       {quiz.title}
                     </Link>
                     <p className="text-sm text-muted-foreground">
-                      {quiz.is_published ? "Published" : "Draft"}, created{" "}
+                      <span
+                        className={
+                          quiz.is_published ? "font-medium text-primary" : ""
+                        }
+                      >
+                        {quiz.is_published ? "Published" : "Draft"}
+                      </span>
+                      , created{" "}
                       {formatDate(quiz.created_at)}
                     </p>
                   </div>
