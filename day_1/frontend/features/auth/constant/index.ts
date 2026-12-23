@@ -1,7 +1,7 @@
 export const AUTH_ROUTES = {
   login: "/login",
   signup: "/signup",
-  afterLogin: "/",
+  afterLogin: "/console",
 } as const;
 
 export const NAME_MAX_LENGTH = 100;
