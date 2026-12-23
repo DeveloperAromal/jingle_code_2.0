@@ -1,0 +1,59 @@
+name: jingle-code
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-quiz}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-quiz}
+      POSTGRES_DB: ${POSTGRES_DB:-quiz}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # Creates the tables, but only the first time, while db_data is empty.
+      - ./backend/migrations/schema.up.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      # The setup phase only listens on a socket, so checking over TCP waits
+      # until the tables exist.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: development
+      # A password in this address must not contain characters like @, / or :.
+      DB_CONN_STRING: postgres://${POSTGRES_USER:-quiz}:${POSTGRES_PASSWORD:-quiz}@db:5432/${POSTGRES_DB:-quiz}?sslmode=disable
+      PASSWORD_HASH_SALTED_KEY: ${PASSWORD_HASH_SALTED_KEY:-}
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-}
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # The browser uses this address, so it can't be http://backend:8080.
+        NEXT_PUBLIC_BACKEND_URL: ${BACKEND_URL:-http://localhost:8080}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+
+volumes:
+  db_data:
