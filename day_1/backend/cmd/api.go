@@ -12,6 +12,7 @@ import (
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 
+	authModule "github.com/DeveloperAromal/jingle_code_2.0/internal/features/auth"
 	routers "github.com/DeveloperAromal/jingle_code_2.0/internal/interfaces"
 )
 
@@ -61,7 +62,9 @@ func (app *application) mount() *gin.Engine {
 }
 
 func (app *application) registerModules(api *gin.RouterGroup) {
-	modules := []routers.RouterInterface{}
+	modules := []routers.RouterInterface{
+		authModule.NewRouter(app.db),
+	}
 
 	for _, m := range modules {
 		m.Register(api.Group(m.BasePath()))

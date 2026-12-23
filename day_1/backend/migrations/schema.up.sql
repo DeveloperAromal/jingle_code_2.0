@@ -34,7 +34,7 @@ CREATE TABLE questions (
     quiz_id       BIGINT NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
     question_text TEXT   NOT NULL,
     position      INT    NOT NULL,
-    points        INT    NOT NULL DEFAULT 1 CHECK (points > 0),  -- 2 = double points
+    points        INT    NOT NULL DEFAULT 1 CHECK (points > 0),
     time_limit_sec INT   NOT NULL DEFAULT 30 CHECK (time_limit_sec > 0),
     UNIQUE (quiz_id, position),
     UNIQUE (id, quiz_id)
@@ -57,7 +57,7 @@ CREATE TYPE game_status AS ENUM ('lobby', 'question', 'reveal', 'leaderboard', '
 CREATE TABLE games (
     id                  BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     quiz_id             BIGINT      NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
-    created_by          BIGINT      NOT NULL REFERENCES users(id),   -- the host
+    created_by          BIGINT      NOT NULL REFERENCES users(id),
     join_code           TEXT        NOT NULL
                         DEFAULT lpad(floor(random() * 1000000)::int::text, 6, '0')
                         CHECK (join_code ~ '^[0-9]{6}$'),
@@ -65,7 +65,7 @@ CREATE TABLE games (
     current_question_id BIGINT,
     question_opened_at  TIMESTAMPTZ,
     question_closes_at  TIMESTAMPTZ,
-    starts_at           TIMESTAMPTZ,          
+    starts_at           TIMESTAMPTZ,
     ended_at            TIMESTAMPTZ,
     created_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
     FOREIGN KEY (current_question_id, quiz_id)
@@ -90,9 +90,9 @@ CREATE TABLE game_answers (
     user_id     BIGINT      NOT NULL,
     question_id BIGINT      NOT NULL,
     option_id   BIGINT      NOT NULL,
-    is_correct  BOOLEAN     NOT NULL,      
-    score       INT         NOT NULL,       
-    answered_at TIMESTAMPTZ NOT NULL,      
+    is_correct  BOOLEAN     NOT NULL,
+    score       INT         NOT NULL,
+    answered_at TIMESTAMPTZ NOT NULL,
     PRIMARY KEY (game_id, user_id, question_id),
     FOREIGN KEY (game_id, user_id)
         REFERENCES game_participants (game_id, user_id) ON DELETE CASCADE,
@@ -160,6 +160,60 @@ BEGIN
 END $$;
 
 CREATE TRIGGER answers_locked BEFORE UPDATE ON game_answers
+    FOR EACH ROW EXECUTE FUNCTION block_answer_update();
+
+CREATE TABLE practice_attempts (
+    id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    game_id    BIGINT      NOT NULL,
+    user_id    BIGINT      NOT NULL,
+    started_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    FOREIGN KEY (game_id, user_id)
+        REFERENCES game_participants (game_id, user_id) ON DELETE CASCADE
+);
+CREATE INDEX ON practice_attempts (user_id, game_id);
+
+CREATE TABLE practice_answers (
+    attempt_id  BIGINT  NOT NULL REFERENCES practice_attempts(id) ON DELETE CASCADE,
+    question_id BIGINT  NOT NULL,
+    option_id   BIGINT  NOT NULL,
+    is_correct  BOOLEAN NOT NULL,
+    PRIMARY KEY (attempt_id, question_id),
+    FOREIGN KEY (option_id, question_id)
+        REFERENCES options (id, question_id) DEFERRABLE INITIALLY DEFERRED
+);
+
+CREATE FUNCTION require_finished_game() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM games WHERE id = NEW.game_id AND status = 'finished') THEN
+        RAISE EXCEPTION 'replay opens after the game is finished';
+    END IF;
+    RETURN NEW;
+END $$;
+
+CREATE TRIGGER practice_after_finish BEFORE INSERT ON practice_attempts
+    FOR EACH ROW EXECUTE FUNCTION require_finished_game();
+
+CREATE FUNCTION check_practice_answer() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM practice_attempts p
+        JOIN games g     ON g.id = p.game_id
+        JOIN questions q ON q.quiz_id = g.quiz_id
+        WHERE p.id = NEW.attempt_id AND q.id = NEW.question_id
+    ) THEN
+        RAISE EXCEPTION 'question is not part of this quiz';
+    END IF;
+
+    SELECT is_correct INTO NEW.is_correct
+    FROM options WHERE id = NEW.option_id AND question_id = NEW.question_id;
+    RETURN NEW;
+END $$;
+
+CREATE TRIGGER practice_answers_checked BEFORE INSERT ON practice_answers
+    FOR EACH ROW EXECUTE FUNCTION check_practice_answer();
+
+CREATE TRIGGER practice_answers_locked BEFORE UPDATE ON practice_answers
     FOR EACH ROW EXECUTE FUNCTION block_answer_update();
 
 COMMIT;
