@@ -816,11 +816,11 @@ function needleTree(profile, seed) {
     needles.setColorAt(i, new THREE.Color(shade, shade, shade));
   });
 
-  const snowy = sprigs.filter((s, i) => s.flat && s.shade > 0.6 && i % 5 !== 0);
+  const snowy = sprigs.filter((s, i) => s.flat && s.shade > 0.62 && i % 2 === 0);
   const snow = new THREE.InstancedMesh(snowClump(), material("snow"), snowy.length);
   snow.name = "snow";
   snowy.forEach(({ matrix }, i) => {
-    const size = 0.7 + random() * 0.45;
+    const size = 0.55 + random() * 0.45;
     snow.setMatrixAt(i, matrix.clone().multiply(new THREE.Matrix4().makeScale(size, size * 1.1, size)));
   });
 
