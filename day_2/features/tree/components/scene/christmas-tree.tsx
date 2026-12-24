@@ -150,7 +150,8 @@ export function ChristmasTree() {
       <mesh
         geometry={envelope}
         visible={false}
-        onPointerDown={() => {
+        onPointerDown={(event) => {
+          event.stopPropagation();
           pressedDecoration.current = false;
         }}
         onPointerMove={handleMove}

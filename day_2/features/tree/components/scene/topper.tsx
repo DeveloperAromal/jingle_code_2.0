@@ -7,7 +7,7 @@ import { cloneModel, glowModel, paintModel, setVisible } from "../../helpers/mod
 import { topOf, type TreeProfile } from "../../helpers/profile";
 import { useModel } from "../../hooks/use-model";
 import { glowTexture } from "../../helpers/textures";
-import type { Design, TopperKind } from "../../types";
+import type { TopperKind } from "../../types";
 
 const TOPPER_MODELS: Record<
   Exclude<TopperKind, "none">,

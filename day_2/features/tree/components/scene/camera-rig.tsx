@@ -14,10 +14,11 @@ function applyOffset(
   width: number,
   height: number,
 ) {
+  camera.fov = width >= 900 ? 38 : 50;
   if (width >= 900) {
     camera.setViewOffset(width, height, (PANEL_WIDTH + 16) / 2, 26, width, height);
   } else {
-    camera.setViewOffset(width, height, 0, height * 0.19, width, height);
+    camera.setViewOffset(width, height, 0, height * 0.17, width, height);
   }
 }
 

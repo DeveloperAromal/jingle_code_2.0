@@ -67,7 +67,7 @@ export function Santa() {
       return;
     }
     const x = -15 + p * 30;
-    const y = 4.7 + Math.sin(p * Math.PI) * 1.15 + Math.sin(p * 22) * 0.1;
+    const y = 4.05 + Math.sin(p * Math.PI) * 1.15 + Math.sin(p * 22) * 0.1;
     const z = -4.4 - Math.sin(p * Math.PI) * 0.6;
     group.current.position.set(x, y, z);
     group.current.rotation.set(0, 0, Math.cos(p * Math.PI) * 0.16 + Math.cos(p * 22) * 0.03);

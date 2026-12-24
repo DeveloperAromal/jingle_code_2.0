@@ -389,7 +389,7 @@ function angel() {
   );
   part.add(torus(0.166, 0.009, 6, 30), "gold", [0, 0.01, 0], [PI / 2, 0, 0]);
   part.add(sphere(0.068, 18, 14), "skin", [0, 0.42, 0]);
-  part.add(sphere(0.074, 18, 12), "gold", [0, 0.432, -0.014]);
+  part.add(sphere(0.07, 18, 12), "gold", [0, 0.44, -0.028]);
   part.add(torus(0.075, 0.008, 6, 26), "gold", [0, 0.54, 0], [PI / 2 - 0.2, 0, 0]);
   for (const side of [-1, 1]) {
     for (let i = 0; i < 5; i++) {

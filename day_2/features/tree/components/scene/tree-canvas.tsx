@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Suspense, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { DECOR_KINDS } from "../../constant";
 import { useModels } from "../../hooks/use-model";
@@ -27,21 +27,32 @@ const SCENE_MODELS = [
   ...DECOR_KINDS.map((kind) => `decor-${kind.id}`),
 ];
 
-function WhenLoaded({ children }: { children: ReactNode }) {
+function WhenLoaded({
+  children,
+  onReady,
+}: {
+  children: ReactNode;
+  onReady: () => void;
+}) {
   const { design } = useTree();
   const [names] = useState(() => [
     ...SCENE_MODELS,
     `tree-${design.tree.style}`,
   ]);
   useModels(names);
+
+  useEffect(() => onReady(), [onReady]);
+
   return children;
 }
 
 export function TreeCanvas({
   spinning,
   onPhoto,
+  onReady,
 }: {
   spinning: boolean;
+  onReady: () => void;
   onPhoto: (image: Blob) => void;
 }) {
   const { design, select } = useTree();
@@ -66,7 +77,7 @@ export function TreeCanvas({
       <Snowfall amount={scene.snowfall} calm={calm} />
       <Bursts />
       <Suspense fallback={null}>
-        <WhenLoaded>
+        <WhenLoaded onReady={onReady}>
           <Landscape />
           <ChristmasTree />
           <Sign message={scene.message} />

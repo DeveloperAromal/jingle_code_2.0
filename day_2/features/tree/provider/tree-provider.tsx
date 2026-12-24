@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { MAX_DECORATIONS, MAX_GIFTS } from "../constant";
-import { loadDesign, saveDesign } from "../helpers/design-codec";
+import { consumeShareLink, loadDesign, saveDesign } from "../helpers/design-codec";
 import { applyLookTo, createId, findOpenSpot } from "../helpers/looks";
 import type { Brush, Design, TreeContextValue } from "../types";
 import { TreeContext } from "./tree-context";
@@ -77,10 +77,15 @@ export function TreeProvider({ children }: { children: ReactNode }) {
   const [selectedId, select] = useState<string | null>(null);
   const { design } = history;
 
+  const hasEdits = history.past.length > 0 || history.future.length > 0;
+
+  useEffect(() => consumeShareLink(), []);
+
   useEffect(() => {
+    if (!hasEdits) return;
     const timer = window.setTimeout(() => saveDesign(design), 400);
     return () => window.clearTimeout(timer);
-  }, [design]);
+  }, [design, hasEdits]);
 
   const update = useCallback<TreeContextValue["update"]>(
     (change, mergeKey) =>

@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Trim the Tree
 
-## Getting Started
+An interactive 3D Christmas tree for Jingle Code 2.0, day 2. Decorate a tree in a snowy clearing, then share it with a link.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What you can do
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Tree:** choose from five trees (fir, spruce, alpine, bushy, paper), any needle colour, the size, and snow on the branches. Four ready-made looks decorate the whole tree for you.
+- **Decorate:** hang ornaments, teardrops, bells, stars, bows, candy canes, snowflakes and gingerbread men in any colour by clicking the tree. Drag one to move it, or click it to recolour it or take it off. Add a ribbon, bead or tinsel garland and a topper.
+- **Lights:** switch them on and off, pick the bulbs, and set the pattern (steady, twinkle, chase, breathe), speed and brightness.
+- **Scene:** choose an aurora, dusk or morning sky, set the snowfall, write on the sign, dress the snowman and add presents.
+- **Play:** shake the tree, call Santa, open the presents, click the snowman and reindeer, play carols, save a photo, or copy a link to your tree.
 
-## Learn More
+Your tree is saved in the browser.
 
-To learn more about Next.js, take a look at the following resources:
+### Keyboard
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Key | Action |
+| --- | --- |
+| Arrow keys | Move the selected decoration |
+| Delete | Take it off |
+| Esc | Deselect |
+| Ctrl+Z / Ctrl+Shift+Z | Undo / redo |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How it is built
 
-## Deploy on Vercel
+Next.js, React Three Fiber, three.js and Tailwind CSS.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+All 22 models in `public/models` are original. `scripts/build-models.mjs` generates them as `.glb` files; run `npm run models` after changing it. The carols are traditional tunes played with the Web Audio API.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The code is in `features/tree`, split into `components`, `constant`, `helpers`, `hooks`, `provider` and `types`.

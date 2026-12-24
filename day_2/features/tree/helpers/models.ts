@@ -46,8 +46,16 @@ export function glowModel(
 }
 
 export function paintTree(model: Model, foliage: string, snow: boolean) {
-  model.materials.get("foliage")?.color.set(foliage);
-  model.materials.get("core")?.color.set(foliage).multiplyScalar(0.28);
+  const color = new THREE.Color(foliage);
+  const lightness = Math.max(color.r, color.g, color.b);
+  model.materials
+    .get("foliage")
+    ?.color.copy(color)
+    .multiplyScalar(1 + lightness * lightness * 0.9);
+  model.materials
+    .get("core")
+    ?.color.copy(color)
+    .multiplyScalar(0.24 + lightness * 0.4);
   const snowMesh = model.part("snow");
   if (snowMesh) snowMesh.visible = snow;
 }

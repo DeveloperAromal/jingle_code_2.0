@@ -154,11 +154,25 @@ export function decodeDesign(text: string): Design | null {
   }
 }
 
+function sharedCode() {
+  return new URLSearchParams(window.location.hash.slice(1)).get("tree");
+}
+
+export function consumeShareLink() {
+  if (sharedCode()) {
+    window.history.replaceState(null, "", window.location.pathname);
+  }
+  const onHashChange = () => {
+    if (sharedCode()) window.location.reload();
+  };
+  window.addEventListener("hashchange", onHashChange);
+  return () => window.removeEventListener("hashchange", onHashChange);
+}
+
 export function loadDesign(): Design {
-  const shared = new URLSearchParams(window.location.hash.slice(1)).get("tree");
+  const shared = sharedCode();
   if (shared) {
     const design = decodeDesign(shared);
-    window.history.replaceState(null, "", window.location.pathname);
     if (design) return design;
   }
   try {

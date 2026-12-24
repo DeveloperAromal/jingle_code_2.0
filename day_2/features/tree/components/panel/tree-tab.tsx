@@ -48,13 +48,6 @@ export function TreeTab() {
         display={`${Math.round(tree.size * 100)}%`}
         onChange={(size) => change({ size }, "size")}
       />
-      {tree.style !== "paper" && (
-        <Switch
-          label="Snow on the branches"
-          checked={tree.snow}
-          onChange={(snow) => change({ snow })}
-        />
-      )}
       <div>
         <h3 className="text-sm font-medium">Decorate it for me</h3>
         <p className="mt-0.5 mb-2.5 text-[13px] text-muted-foreground">
@@ -82,6 +75,13 @@ export function TreeTab() {
           ))}
         </div>
       </div>
+      {tree.style !== "paper" && (
+        <Switch
+          label="Snow on the branches"
+          checked={tree.snow}
+          onChange={(snow) => change({ snow })}
+        />
+      )}
     </>
   );
 }
